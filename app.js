@@ -318,7 +318,7 @@ function compute(){
   const required=lines.filter(l=>l.tier<=3||isPaid(l.i)).reduce((s,l)=>s+l.need,0);
   const total=lines.reduce((s,l)=>s+l.need,0);
   const paidAmt=lines.filter(l=>isPaid(l.i)).reduce((s,l)=>s+l.need,0);
-  return {start,next,end,salary,inc,other,carry,avail,lines,required,total,paidAmt,gap:Math.max(0, required - paidAmt - avail),surplus:avail-total};
+  return {start,next,end,salary,inc,other,carry,avail,lines,required,total,paidAmt,gap:required-avail,surplus:avail-total};
 }
 
 // ---------- hero ----------
